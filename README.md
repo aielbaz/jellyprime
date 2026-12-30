@@ -4,17 +4,7 @@ A minimal, cinematic theme for Jellyfin.
 
 ![Home page with a full-width banner](docs/images/home.jpg)
 
-## Preview
-
-| Movie page | Library |
-|---|---|
-| ![Movie page](docs/images/movie.jpg) | ![Library](docs/images/library.jpg) |
-| **Rows** | **Season** |
-| ![Home page rows](docs/images/rows.jpg) | ![Season page](docs/images/season.jpg) |
-
-<p align="center"><img src="docs/images/phone.jpg" alt="Home and movie pages on a phone" width="520"></p>
-
-## Compared with standard Jellyfin
+## Before and after
 
 | Standard Jellyfin | JellyPrime |
 |---|---|
@@ -23,6 +13,14 @@ A minimal, cinematic theme for Jellyfin.
 | ![Standard library](docs/images/stock-library.jpg) | ![JellyPrime library](docs/images/library.jpg) |
 
 Playback, search, settings and the dashboard all work as before.
+
+## More screens
+
+| Home page rows | Season page |
+|---|---|
+| ![Home page rows](docs/images/rows.jpg) | ![Season page](docs/images/season.jpg) |
+
+<p align="center"><img src="docs/images/phone.jpg" alt="Home and movie pages on a phone" width="520"></p>
 
 ## Install
 
@@ -112,7 +110,7 @@ All the settings are at the top of [`theme/jellyprime.css`](theme/jellyprime.css
 
 ## Good to know
 
-- Tested with Jellyfin 12.1 in Chromium, with desktop, phone and TV layouts.
+- Tested with Jellyfin 12.1 in Chromium, Firefox and WebKit (the engine behind Safari), on desktop and phone sizes. The TV layout was only tested in Chromium.
 - It changes the web client and the apps that show it. Apps with their own interface, such as the one for Android TV, stay as they are.
 - The banner picks random titles you have not watched yet, and prefers ones that have a logo.
 - The installer adds one script tag to Jellyfin's `index.html` and three files to its `ui` folder. Nothing is loaded from other sites.
@@ -121,3 +119,7 @@ All the settings are at the top of [`theme/jellyprime.css`](theme/jellyprime.css
 
 - [Figtree](https://github.com/erikdkennedy/figtree) by Erik Kennedy, under the [SIL Open Font License](theme/figtree-LICENSE.txt).
 - The previews show [Blender Studio](https://studio.blender.org/films/) open movies, *Pioneer One* and public domain films. Artwork and descriptions come from [TMDB](https://www.themoviedb.org/). This project is not endorsed or certified by TMDB.
+
+## License
+
+[GPL-3.0](LICENSE). Figtree keeps its own license, and the artwork in the previews belongs to its owners.
