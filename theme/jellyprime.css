@@ -1,0 +1,948 @@
+/* JellyPrime, a Jellyfin 12 theme.
+   Change the look from the variables below. */
+
+@font-face {
+    font-family: "Figtree";
+    /* Next to this file when it is imported, in ui/ when it is pasted. */
+    src: url("figtree.woff2") format("woff2"), url("ui/figtree.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+}
+
+:root {
+    --jp-bg: #03070d;
+    --jp-bg-rgb: 3, 7, 13;
+    --jp-surface: #0d141e;
+    --jp-raised: #182130;
+    --jp-line: rgba(255, 255, 255, .1);
+    --jp-text: #f5f7fa;
+    --jp-soft: #c8d0da;
+    --jp-muted: #94a0b1;
+    --jp-accent: #1a98ff;
+    --jp-accent-ch: 26 152 255;
+    --jp-radius: 8px;
+    /* Spacing. Inside a block, between blocks, between sections. */
+    --jp-gap-s: 14px;
+    --jp-gap-m: 32px;
+    --jp-gap-l: 56px;
+    --jp-header: 64px;
+    /* Title logos, the same in the banner and on detail pages: the size a square
+       one would have, then the widest and tallest any may get. */
+    --jp-logo: clamp(13rem, 15.8vw, 24rem);
+    --jp-logo-w: clamp(28rem, 39vw, 56rem);
+    --jp-logo-h: min(18rem, 25vh);
+    --jp-gutter: 3.3%;
+    --jp-ease: cubic-bezier(.2, .7, .2, 1);
+    --jp-font: "Figtree", "Noto Sans", "Noto Sans Arabic", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* Jellyfin's own palette ------------------------------------------------ */
+
+html:root[data-theme] {
+    --jf-palette-background-default: var(--jp-bg);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-background-paper: var(--jp-surface);
+    --jf-palette-text-primary: var(--jp-text);
+    --jf-palette-text-secondary: var(--jp-muted);
+    --jf-palette-divider: var(--jp-line);
+    --jf-palette-action-focus: var(--jp-accent);
+    --jf-palette-action-hover: rgba(255, 255, 255, .08);
+    --jf-palette-primary-main: var(--jp-accent);
+    --jf-palette-primary-light: #6bbcff;
+    --jf-palette-primary-dark: #0f79d6;
+    --jf-palette-primary-mainChannel: var(--jp-accent-ch);
+    --jf-palette-primary-contrastText: #03111f;
+    --jf-palette-secondary-main: var(--jp-accent);
+    --jf-palette-secondary-mainChannel: var(--jp-accent-ch);
+    --jf-palette-secondary-contrastText: #03111f;
+    --jf-palette-AppBar-defaultBg: rgba(var(--jp-bg-rgb), .96);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-Button-inheritContainedBg: var(--jp-raised);
+    --jf-palette-Button-inheritContainedHoverBg: #243044;
+    --jf-palette-FilledInput-bg: rgba(255, 255, 255, .06);
+    --jf-palette-FilledInput-borderColor: var(--jp-line);
+    --jf-palette-SnackbarContent-bg: var(--jp-raised);
+    --jf-palette-SnackbarContent-color: var(--jp-text);
+    --jf-card-borderRadius: var(--jp-radius);
+    background-color: var(--jp-bg);
+    scrollbar-color: #35404f transparent;
+}
+
+* { scrollbar-color: #35404f transparent; }
+
+body,
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-root,
+.MuiFormLabel-root,
+.MuiFormHelperText-root,
+.MuiChip-root,
+.MuiListSubheader-root,
+.emby-button,
+.emby-input,
+.emby-select,
+.emby-textarea {
+    font-family: var(--jp-font) !important;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.backgroundContainer { background-color: var(--jp-bg); }
+.backgroundContainer.withBackdrop { opacity: .92; }
+
+h1, h2, h3,
+.sectionTitle { color: var(--jp-text); letter-spacing: -.01em; }
+
+/* Reading order, everywhere: page subject, section title, card title, body, meta.
+   --jp-text is for the first three, --jp-soft for body, --jp-muted for meta. */
+.sectionTitle { font-size: 1.6em; font-weight: 700; letter-spacing: -.015em; }
+/* One rhythm for every row: the same gap under a title, the same gap between rows.
+   Jellyfin spaces linked titles, plain titles and detail pages three different ways. */
+.sectionTitle.sectionTitle-cards { margin-block: 0 !important; padding-block: .5em .5em !important; }
+.sectionTitleContainer-cards { padding-top: 0 !important; }
+.layout-mobile .sectionTitle { font-size: 1.4em; }
+.sectionTitleTextButton, .sectionTitleTextButton > .sectionTitle { text-align: start; text-wrap: balance; }
+.sectionTitleContainer-cards .sectionTitleTextButton { align-items: center; }
+.sectionTitleContainer-cards .sectionTitleTextButton > .material-icons { margin: .1em 0 0; padding: 0; }
+.detailVerticalSection, .verticalSection.emby-scroller-container, .collectionItems > .verticalSection, .searchResults .verticalSection { margin-bottom: 1em; }
+.cardBox-bottompadded { margin-bottom: 2.4em !important; }
+.emby-scrollbuttons { padding-top: .5em !important; }
+
+/* Header ---------------------------------------------------------------- */
+
+header.MuiAppBar-root {
+    border: 0 !important;
+    box-shadow: none !important;
+    transition: background-color .3s ease;
+}
+
+header.MuiAppBar-root > .MuiToolbar-root:first-of-type {
+    min-height: var(--jp-header);
+}
+
+header.MuiAppBar-colorTransparent {
+    background: linear-gradient(rgba(var(--jp-bg-rgb), .75), rgba(var(--jp-bg-rgb), 0)) !important;
+}
+
+header.MuiAppBar-root:not(.MuiAppBar-colorTransparent) {
+    background: rgba(var(--jp-bg-rgb), .96) !important;
+}
+
+/* Links are plain words. The icons said the same thing twice. */
+header .MuiToolbar-root:first-of-type > .MuiStack-root a.MuiButton-root {
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: var(--jp-radius);
+    color: var(--jp-muted);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: none;
+    transition: color .15s ease, background-color .15s ease, scale .2s var(--jp-ease);
+}
+
+header .MuiToolbar-root:first-of-type > .MuiStack-root a.MuiButton-root:not(:first-child) .MuiButton-startIcon {
+    display: none;
+}
+
+header .MuiToolbar-root:first-of-type > .MuiStack-root a.MuiButton-root:first-child {
+    margin-right: 14px;
+    padding-left: 0;
+    color: var(--jp-text);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+header .MuiToolbar-root:first-of-type > .MuiStack-root a.MuiButton-root:hover {
+    background: transparent;
+    color: var(--jp-text);
+}
+
+header .MuiToolbar-root:first-of-type > .MuiStack-root a.MuiButton-colorPrimary {
+    background: rgba(255, 255, 255, .12);
+    color: var(--jp-text);
+}
+
+header .MuiIconButton-root { color: var(--jp-text); }
+header .MuiIconButton-root:hover { background: rgba(255, 255, 255, .12); }
+header .MuiAvatar-root { width: 34px; height: 34px; background-color: #2a3648; color: var(--jp-text); }
+
+/* Library toolbar */
+header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) { margin-top: 10px; }
+header .MuiTypography-h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -.025em; }
+header .MuiButton-root:has(> .MuiTypography-h2) { margin-inline-start: -11px; }
+main form .MuiStack-root:first-child > .MuiTypography-h2 { margin-top: 1.2rem; }
+.emby-select-withcolor { color: var(--jp-text); }
+main .MuiTypography-h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.015em; }
+header .MuiChip-root { background: none; color: var(--jp-muted); font-size: 1rem; font-weight: 500; }
+header .MuiChip-label { padding-inline: 4px; }
+
+header .MuiButtonGroup-contained { box-shadow: none; }
+header .MuiButtonGroup-text .MuiButton-root { border-color: transparent !important; border-radius: var(--jp-radius); }
+header .MuiButton-containedPrimary {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(0, 0, 0, .3) !important;
+    color: var(--jp-text);
+    font-weight: 600;
+    text-transform: none;
+}
+header .MuiButton-containedPrimary:hover { background: rgba(255, 255, 255, .22); }
+.libraryPage:not(#itemDetailPage, #indexPage) .itemsContainer.vertical-wrap { padding-top: 1.3em; }
+
+/* Rows and cards -------------------------------------------------------- */
+
+.homeSectionsContainer .verticalSection { margin-bottom: 1em; }
+.libraryPage.withTabs > :is(.verticalSection:first-child, .alphaPicker-fixed-right + .verticalSection) { margin-top: .9em; }
+
+[dir=ltr] .itemsContainer > .card > .cardBox { margin-right: .9em; }
+[dir=rtl] .itemsContainer > .card > .cardBox { margin-left: .9em; }
+
+.cardScalable {
+    border-radius: var(--jp-radius);
+    transition: transform .3s var(--jp-ease), box-shadow .3s ease;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder { background-color: var(--jp-surface); box-shadow: none; }
+.cardContent-shadow { box-shadow: none; }
+
+.defaultCardBackground { background: linear-gradient(150deg, #1b2738, #0d141e) !important; }
+.cardImageIcon { color: rgba(255, 255, 255, .28) !important; }
+
+/* Hover: the card lifts a little and offers play and the menu. Nothing else, so
+   the artwork stays the thing you look at. */
+@media (hover: hover) {
+    /* Jellyfin clips each card to its own box, which would cut the left edge. */
+    .layout-desktop .card { contain: layout style; }
+    .layout-desktop .card-hoverable:hover { position: relative; z-index: 2; }
+    .layout-desktop .card-hoverable:hover .cardScalable { transform: scale(1.045); }
+}
+.cardOverlayContainer {
+    background: none;
+    border-radius: var(--jp-radius);
+    transition: opacity .2s ease .06s;
+}
+.cardOverlayContainer > .cardOverlayFab-primary {
+    inset: auto auto 12px 12px;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    background: var(--jp-text);
+    color: #0a0f16;
+    font-size: 16px;
+    transition: transform .2s var(--jp-ease), background-color .15s ease, scale .2s var(--jp-ease);
+}
+[dir=rtl] .cardOverlayContainer > .cardOverlayFab-primary { inset: auto 12px 12px auto; }
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+    background: #fff !important;
+    color: #0a0f16 !important;
+    transform: scale(1.1);
+}
+.cardOverlayFab-primary .cardOverlayButtonIcon { width: auto !important; height: auto !important; font-size: 26px !important; }
+.cardOverlayFab-primary svg { width: 26px; height: 26px; font-size: 26px; }
+
+/* Watched and favorite live on the title's own page. To get them back on the
+   cards, delete the next rule. */
+.cardOverlayContainer > .cardOverlayButton-br > .cardOverlayButton:not([data-action="menu"]) { display: none !important; }
+/* Libraries, people and studios are just links. */
+.card:is([data-type="CollectionFolder"], [data-type="UserView"], [data-type="Person"], [data-type="Studio"], [data-type="Genre"], .personCard) .cardOverlayButton { display: none !important; }
+
+/* A click leaves focus behind. Do not keep the buttons up because of it. */
+.card-hoverable:focus-within:not(:hover, :has(:focus-visible)) .cardOverlayContainer { opacity: 0; }
+
+/* The ring is only for TV remotes and keyboards, where it marks your place. */
+.layout-tv .card:focus .cardScalable,
+.card:not(:hover):has(:focus-visible) .cardScalable {
+    box-shadow: 0 0 0 2px var(--jp-bg), 0 0 0 4px var(--jp-text);
+}
+
+.cardText, .cardTextCentered { padding-inline: 0; text-align: start !important; }
+/* A name standing in for missing artwork sits in the middle of it. */
+.card .cardText.cardDefaultText { padding-inline: .6em; text-align: center !important; }
+.cardText-first { padding-top: .85em; color: var(--jp-text); font-weight: 600; }
+.cardText-secondary { padding-top: .3em; color: var(--jp-muted); font-weight: 400; }
+.cardText-first:empty { display: none; }
+.cardText-first:empty + .cardText-secondary { padding-top: .85em; color: var(--jp-text); font-size: 1em; font-weight: 600; }
+.card .cardText.cardDefaultText { font-size: 1.25em; line-height: 1.3; }
+/* Library artwork already carries the library's name. */
+.card:is([data-type="CollectionFolder"], [data-type="UserView"]):has(.coveredImage) .cardText { display: none; }
+.scrollSlider { align-items: flex-start; }
+.scrollSlider > .card { vertical-align: top; }
+.cardText .textActionButton:hover { text-decoration: none; color: inherit; }
+
+/* Status notch: unwatched count or a watched tick, cut into the top corner in
+   the page colour so it reads the same on light and dark artwork. */
+.cardIndicators { top: 0 !important; inset-inline-end: 0 !important; }
+.cardIndicators:has(> :is(.countIndicator, .playedIndicator, .timerIndicator, .syncIndicator)) {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding-inline: 9px;
+    border-end-start-radius: 10px;
+    background: var(--jp-bg);
+}
+.indicator:is(.countIndicator, .playedIndicator) {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    background: none !important;
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+.countIndicator { color: var(--jp-text) !important; }
+.playedIndicator { color: var(--jp-accent) !important; }
+.indicatorIcon { color: inherit !important; font-size: 18px !important; }
+svg.indicatorIcon { width: 18px; height: 18px; fill: currentColor !important; }
+.playedIndicator :is(.material-icons, svg) { stroke: currentColor; stroke-width: 1.2; -webkit-text-stroke: .6px currentColor; }
+
+/* "This has 2 versions" is a choice for the title's own page, not a badge. */
+.mediaSourceIndicator { display: none !important; }
+
+/* The same notch on episode thumbnails. */
+.listItemImage { border-radius: var(--jp-radius); overflow: hidden; }
+.listItemIndicators { top: 0 !important; right: 0 !important; }
+[dir=rtl] .listItemIndicators { right: auto !important; left: 0 !important; }
+.listItemIndicators:has(> :is(.countIndicator, .playedIndicator)) {
+    display: flex;
+    align-items: center;
+    height: 26px;
+    padding-inline: 7px;
+    border-end-start-radius: 10px;
+    background: var(--jp-bg);
+}
+.listItem .listItemBodyText:first-child { color: var(--jp-text); font-weight: 600; }
+
+/* Episode list: title, then length and score, then the synopsis. */
+.listItem-largeImage.listItem-withContentWrapper { padding: 0 0 var(--jp-gap-m); border: 0; }
+.listItem-largeImage.listItem-withContentWrapper:hover { background: none !important; }
+.listItem-largeImage .listItemBody { padding-inline-start: 1.6em; }
+.listItem-largeImage .listItemBodyText:first-child { font-size: 1.25em; font-weight: 700; letter-spacing: -.01em; }
+.listItem-largeImage .listItemMediaInfo { padding-top: .5em; color: var(--jp-muted); font-size: .92em; }
+.listItem-largeImage .listItemMediaInfo .endsAt { display: none; }
+.listItem-largeImage .listItem-overview { max-width: 50em; color: var(--jp-soft); line-height: 1.5; }
+.listItem-largeImage .listItem-overview p { margin: .8em 0 0; }
+.listItem-largeImage .listItemButton { color: var(--jp-muted); }
+.listItem-largeImage .listItemButton:hover { color: var(--jp-text); }
+@media (hover: hover) {
+    .layout-desktop .listItemImageButton { opacity: 0; transition: opacity .15s ease, scale .2s var(--jp-ease); }
+    .layout-desktop .listItemImageButton {
+        position: absolute;
+        inset: auto auto 12px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin: 0;
+        padding: 0;
+        background: var(--jp-text);
+        color: #0a0f16;
+    }
+    [dir=rtl] .layout-desktop .listItemImageButton, [dir=rtl].layout-desktop .listItemImageButton { inset: auto 12px 12px auto; }
+    .layout-desktop .listItemImageButton:hover { background: #fff; color: #0a0f16; }
+    .layout-desktop .listItemImageButton-icon { padding: 0; background: none; border: 0; font-size: 26px; }
+    .layout-desktop .listItem:hover .listItemImageButton, .listItemImageButton:focus-visible { opacity: 1 !important; }
+}
+
+/* Touch: posters stay clean, since a tap opens a page with Play and More on it.
+   Wide cards keep one-tap play, with a backing so it reads over any artwork. */
+:is(.layout-mobile, .layout-tablet) :is(.portraitCard, .overflowPortraitCard, .squareCard, .overflowSquareCard) .cardOverlayButton { display: none; }
+:is(.layout-mobile, .layout-tablet) .cardImageContainer .cardOverlayButton,
+:is(.layout-mobile, .layout-tablet) .cardScalable > a .cardOverlayButton {
+    width: 30px;
+    height: 30px;
+    margin: 0 6px 6px 0;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(var(--jp-bg-rgb), .78);
+    color: var(--jp-text);
+}
+:is(.layout-mobile, .layout-tablet) .cardImageContainer .cardOverlayButton .cardOverlayButtonIcon { background: none !important; font-size: 20px !important; }
+:is(.layout-mobile, .layout-tablet) .cardScalable > a .cardOverlayButton svg { width: 20px; height: 20px; }
+
+/* Phones: covers are small, so the notch is too. */
+.layout-mobile .cardIndicators:has(> :is(.countIndicator, .playedIndicator, .timerIndicator, .syncIndicator)) { height: 22px; padding-inline: 6px; border-end-start-radius: 8px; }
+.layout-mobile .listItemIndicators:has(> :is(.countIndicator, .playedIndicator)) { height: 18px; padding-inline: 4px; border-end-start-radius: 7px; }
+.layout-mobile .indicator:is(.countIndicator, .playedIndicator) { font-size: 12px; }
+.layout-mobile .indicatorIcon { font-size: 14px !important; }
+.layout-mobile svg.indicatorIcon { width: 14px; height: 14px; }
+
+/* Phones: library shortcuts and episode titles step down a size too. */
+.layout-mobile .card.overflowBackdropCard:is([data-type="CollectionFolder"], [data-type="UserView"]) { width: 44vw; }
+.layout-mobile .listItem-largeImage .listItemBodyText:first-child { font-size: 1.05em; }
+.layout-mobile .listItem-largeImage .listItemBody { padding-inline-start: 1em; }
+.layout-mobile .listItem-largeImage .listItem-bottomoverview { margin: .5em 0 0; color: var(--jp-soft); line-height: 1.45; }
+
+/* A camera icon only says something when photos sit next to the videos. */
+.itemsContainer:not(:has([data-type="Photo"])) .videoIndicator { display: none; }
+
+.cardOverlayContainer > .cardOverlayButton-br {
+    inset: auto 12px 14px auto !important;
+    display: flex;
+}
+[dir=rtl] .cardOverlayContainer > .cardOverlayButton-br { inset: auto auto 14px 12px !important; }
+.cardOverlayContainer > .cardOverlayButton-br > .cardOverlayButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--jp-text);
+    font-size: 16px;
+}
+.cardOverlayContainer > .cardOverlayButton-br > .cardOverlayButton { background: rgba(var(--jp-bg-rgb), .6); }
+.cardOverlayContainer > .cardOverlayButton-br > .cardOverlayButton:hover { background: rgba(var(--jp-bg-rgb), .9) !important; color: #fff !important; }
+.cardOverlayButton-br .cardOverlayButtonIcon { width: auto !important; height: auto !important; font-size: 22px !important; }
+.cardOverlayButton-br svg.MuiSvgIcon-root { width: 22px; height: 22px; font-size: 22px; }
+.cardOverlayButton-br svg.MuiSvgIcon-colorError,
+.cardOverlayButton-br :is(.playstatebutton-icon-played, .ratingbutton-icon-withrating) { color: var(--jp-accent) !important; }
+
+/* Heart: filled only when it is a favorite. */
+svg[data-testid="FavoriteIcon"]:not(.MuiSvgIcon-colorError) path { fill: none; stroke: currentColor; stroke-width: 2; }
+[is="emby-ratingbutton"] .material-icons.favorite:not(.ratingbutton-icon-withrating)::before { content: "\e87e"; }
+.ratingbutton-icon-withrating { color: var(--jp-accent) !important; }
+
+/* Newer library cards draw progress with a different component. */
+.itemLinearProgress { height: 4px !important; border-radius: 0 !important; background-color: rgba(255, 255, 255, .3) !important; }
+.itemLinearProgress .MuiLinearProgress-bar { border-radius: 0; background-color: var(--jp-accent) !important; }
+
+.itemProgressBar { height: 4px; background: rgba(255, 255, 255, .3); }
+.itemProgressBarForeground { background-color: var(--jp-accent); }
+.innerCardFooter { background: transparent; }
+
+.emby-scrollbuttons-button { color: var(--jp-muted); }
+.emby-scrollbuttons-button:hover:not(:disabled) { background: rgba(255, 255, 255, .12) !important; color: var(--jp-text) !important; }
+
+.alphaPickerButton { color: var(--jp-muted); font-weight: 600; }
+.alphaPickerButton:hover, .alphaPickerButton-selected { color: var(--jp-text); }
+.alphaPicker-fixed-right .MuiPaper-root { background: none; }
+.alphaPicker-fixed-right .MuiToggleButton-root { border-radius: 4px; color: var(--jp-muted); font-weight: 600; }
+.alphaPicker-fixed-right .MuiToggleButton-root:is(:hover, .Mui-selected) { background: rgba(255, 255, 255, .12); color: var(--jp-text); }
+/* Rows stop before the letters instead of running underneath them. */
+.page:has(> .alphaPicker-fixed-right) .emby-scroller { margin-inline-end: max(var(--jp-gutter), 28px); padding-inline-end: 0 !important; clip-path: inset(-20px 4px -20px 0); }
+.layout-desktop .page:has(> .alphaPicker-fixed-right) .emby-scroller { clip-path: inset(-20px 4px -20px 20px); }
+
+/* Library grids and title rows: fewer, larger covers. Phones and TVs keep Jellyfin's own counts.
+   For more or fewer columns, change the --jp-cols numbers. */
+.layout-desktop { --jp-cols: 3; --jp-cols-wide: 2; }
+@media (min-width: 50em) { .layout-desktop { --jp-cols: 4; --jp-cols-wide: 3; } }
+@media (min-width: 75em) { .layout-desktop { --jp-cols: 5; } }
+@media (min-width: 100em) { .layout-desktop { --jp-cols: 6; --jp-cols-wide: 4; } }
+@media (min-width: 137.5em) { .layout-desktop { --jp-cols: 7; --jp-cols-wide: 5; } }
+
+.layout-desktop .vertical-wrap > :is(.portraitCard, .squareCard) { width: calc(100% / var(--jp-cols)); }
+.layout-desktop .vertical-wrap > .backdropCard { width: calc(100% / var(--jp-cols-wide)); }
+/* Rows line up with the grid. Libraries, people and studios are ways in, not
+   things to watch, so they stay a size smaller. */
+.layout-desktop .card:is(.overflowPortraitCard, .overflowSquareCard):not(.personCard) { width: calc(93.4vw / var(--jp-cols)); }
+.layout-desktop .card.overflowBackdropCard:not([data-type="CollectionFolder"], [data-type="UserView"]) { width: calc(93.4vw / var(--jp-cols-wide)); }
+.layout-desktop .card.overflowPortraitCard:is(.personCard, [data-type="Person"]),
+.layout-desktop .card.overflowSquareCard[data-type="Studio"] { width: calc(93.4vw / (var(--jp-cols) + 2)); }
+.layout-desktop .card.overflowBackdropCard:is([data-type="CollectionFolder"], [data-type="UserView"]) { width: calc(93.4vw / (var(--jp-cols) + 1)); }
+.layout-desktop .scrollSlider > .card:is(.overflowPortraitCard, .overflowSquareCard, .overflowBackdropCard) > .cardBox { margin-inline: 0 1.4em; }
+
+[dir=ltr] .layout-desktop .vertical-wrap > .card > .cardBox,
+[dir=ltr].layout-desktop .vertical-wrap > .card > .cardBox { margin-right: 1.4em; }
+[dir=rtl] .layout-desktop .vertical-wrap > .card > .cardBox,
+[dir=rtl].layout-desktop .vertical-wrap > .card > .cardBox { margin-left: 1.4em; }
+
+/* Buttons and forms ----------------------------------------------------- */
+
+.raised, .fab, a[data-role=button] { border-radius: var(--jp-radius); font-weight: 600; }
+
+.button-submit, .button-submit:focus {
+    background: var(--jp-text);
+    color: #0a0f16;
+    font-weight: 700;
+}
+.button-submit:hover { background: #fff; color: #0a0f16; }
+
+.emby-input, .emby-textarea, .emby-select-withcolor {
+    border-width: 1px;
+    border-radius: var(--jp-radius);
+}
+.emby-input { padding: .75em .8em; }
+/* Half of the settings pages use a second kind of field. Make them match. */
+.MuiFilledInput-root { border: 1px solid var(--jp-line); border-radius: var(--jp-radius) !important; }
+.MuiFilledInput-root::before, .MuiFilledInput-root::after { display: none; }
+.MuiFilledInput-root.Mui-focused { border-color: var(--jp-text); }
+.emby-input:focus, .emby-textarea:focus { border-color: var(--jp-text); }
+
+.inputLabelFocused, .selectLabelFocused, .textareaLabelFocused { color: var(--jp-text); }
+.button-link { color: var(--jp-text); }
+.button-link:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+
+:is(button, a, input, select):focus-visible { outline: 2px solid var(--jp-text); outline-offset: 2px; }
+.card a:focus-visible, .card button.itemAction:focus-visible { outline: none; }
+
+/* Search: what you typed leads, and the field lines up with the rows. */
+.searchFieldsInner { position: relative; width: 100%; max-width: none; padding-block: 1em; }
+.searchfields-icon { position: absolute; z-index: 1; inset-inline-start: .55em; bottom: .94em; margin: 0; color: var(--jp-muted); }
+.searchFieldsInner .inputContainer { margin: 0; }
+.searchfields-txtSearch { padding: .6em .8em .6em 2.4em; color: var(--jp-text); font-size: 1.5em; font-weight: 600; }
+[dir=rtl] .searchfields-txtSearch { padding: .6em 2.4em .6em .8em; }
+
+/* Before you type: titles to jump to, as a block of links instead of a long centred list. */
+.searchSuggestions { text-align: start !important; }
+.searchSuggestions .sectionTitle { margin-block: .6em .7em; }
+.searchSuggestionsList { display: flex; flex-wrap: wrap; gap: 10px; }
+.searchSuggestionsList .button-link { padding: .65em 1.1em !important; border-radius: 99px; background: rgba(255, 255, 255, .08); color: var(--jp-soft); font-weight: 500; transition: background-color .15s ease, color .15s ease, scale .2s var(--jp-ease); }
+.searchSuggestionsList .button-link:hover { background: rgba(255, 255, 255, .18); color: var(--jp-text); text-decoration: none; }
+
+/* Menus and dialogs ----------------------------------------------------- */
+
+.dialog, .actionSheet, .MuiMenu-paper, .MuiPopover-paper, .MuiDialog-paper {
+    background-color: var(--jp-raised) !important;
+    background-image: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .6) !important;
+}
+.dialog-fullscreen, .dialog-fullscreen-lowres { border-radius: 0 !important; background-color: var(--jp-bg) !important; }
+.formDialogHeader:not(.formDialogHeader-clear) { background-color: transparent; }
+.formDialogHeaderTitle { font-size: 1.25em; font-weight: 700; }
+/* The form scrolls underneath this bar, so it has to be solid. */
+.formDialogFooter:not(.formDialogFooter-clear) { border-radius: 0 0 12px 12px; background-color: var(--jp-raised); box-shadow: 0 -1px var(--jp-line); }
+:is(.dialog-fullscreen, .dialog-fullscreen-lowres) .formDialogFooter:not(.formDialogFooter-clear) { border-radius: 0; background-color: var(--jp-bg); }
+.MuiDrawer-paper { background-color: var(--jp-surface) !important; background-image: none !important; border: 0 !important; }
+.MuiMenuItem-root, .MuiListItemButton-root { border-radius: 6px; }
+.MuiListItemButton-root.Mui-selected { background: rgba(255, 255, 255, .1) !important; color: var(--jp-text); }
+.paperList, .visualCardBox { background-color: var(--jp-surface); }
+.collapseContent { background-color: var(--jp-surface); }
+
+/* Detail page ----------------------------------------------------------- */
+
+#itemDetailPage .itemBackdrop::after { content: ""; position: absolute; inset: 0; }
+
+#itemDetailPage .detailRibbon { background: none !important; }
+#itemDetailPage .itemName, #itemDetailPage .parentName { color: var(--jp-text); }
+#itemDetailPage .itemMiscInfo { color: var(--jp-soft); font-weight: 500; }
+#itemDetailPage .itemMiscInfo .endsAt { color: var(--jp-muted); }
+#itemDetailPage .originalTitle { color: var(--jp-muted); font-size: 1em; font-weight: 500; }
+#itemDetailPage .mediaInfoText { border: 0; background: rgba(255, 255, 255, .16); font-weight: 700; }
+#itemDetailPage .overview { color: var(--jp-soft); font-size: 1.08em; line-height: 1.55; }
+#itemDetailPage .tagline { color: var(--jp-text); font-size: 1.25em; font-weight: 600; line-height: 1.35; }
+#itemDetailPage .button-link { color: var(--jp-text); font-weight: 500; }
+#itemDetailPage .itemTags { display: none; }
+#itemDetailPage h3.itemName, #itemDetailPage h3.itemName .button-link { margin-inline: 0; padding-inline: 0; }
+
+/* An episode, season or album is the subject of its page. What it belongs to is context. */
+#itemDetailPage .nameContainer:has(h1.parentName) h1.parentName { color: var(--jp-muted); font-weight: 600; }
+#itemDetailPage .nameContainer:has(h1.parentName) h1.parentName .button-link { color: inherit; font-weight: inherit; }
+#itemDetailPage .nameContainer:has(h1.parentName) h3.itemName { font-weight: 800; letter-spacing: -.025em; line-height: 1.2; white-space: normal; text-wrap: balance; }
+#itemDetailPage h3.itemName .button-link { color: var(--jp-muted) !important; font-weight: 600; line-height: inherit; }
+
+/* Episodes: season on its own line, then the title. jellyprime.js drops the dash between them. */
+#itemDetailPage .nameContainer:has(h1.parentName) h3.itemName.jp-split .button-link { display: block; width: fit-content; margin-bottom: .35em; font-size: .56em; letter-spacing: 0; }
+
+/* One reading order: tagline and synopsis, playback options, credits, links out, then rows. */
+#itemDetailPage .detailSection { display: flex; flex-direction: column; align-items: stretch; }
+#itemDetailPage .detailSectionContent { display: contents; }
+#itemDetailPage .detailSection > * { order: 4; min-width: 0; }
+#itemDetailPage .detailSectionContent > * { order: 0; max-width: 46em; margin-block: 0; }
+#itemDetailPage .detailSection > .trackSelections { order: 1; }
+#itemDetailPage .detailSection > .itemDetailsGroup { order: 2; margin: var(--jp-gap-m) 0 0; }
+#itemDetailPage .itemDetailsGroup { display: flex; flex-direction: column; }
+#itemDetailPage .itemDetailsGroup > div:empty { display: none; }
+#itemDetailPage .detailsGroupItem { margin-block: 0; padding-block: 6px; line-height: 1.5; }
+#itemDetailPage .detailSectionContent > .itemExternalLinks { order: 3; margin-top: 24px; color: var(--jp-muted); font-size: .92em; }
+#itemDetailPage .itemExternalLinks .button-link { color: var(--jp-muted); }
+#itemDetailPage .itemExternalLinks .button-link:hover { color: var(--jp-text); }
+#itemDetailPage .detailSectionContent > .tagline { margin-bottom: var(--jp-gap-s); }
+#itemDetailPage .overview > :first-child { margin-top: 0; }
+#itemDetailPage .overview > :last-child { margin-bottom: 0; }
+#itemDetailPage .detailSectionContent > :is(#itemBirthday, #itemBirthLocation, #itemDeathDate, #seriesAirTime) { margin-top: .5em; }
+#itemDetailPage .detailSectionContent > #itemBirthday { margin-top: 1.2em; }
+#itemDetailPage .overview-controls { display: flex; justify-content: flex-start; }
+#itemDetailPage .overview-expand { margin: .3em 0 0; padding: .4em 0; color: var(--jp-text); font-weight: 600; }
+#itemDetailPage .detailsGroupItem { align-items: baseline; }
+#itemDetailPage .itemDetailsGroup .label { color: var(--jp-muted); font-weight: 400; }
+#itemDetailPage .detailsGroupItem > :not(.label) { color: var(--jp-soft); }
+#itemDetailPage .detailsGroupItem .button-link:hover { color: var(--jp-text) !important; }
+#itemDetailPage .detailSection > :is(.nextUpSection, .collectionItems, #listChildrenCollapsible) { margin-top: calc(var(--jp-gap-l) - .5em); }
+#itemDetailPage .detailSection > .nextUpSection:not(.hide) ~ #listChildrenCollapsible { margin-top: 0; }
+/* Rows inside this column already have the page's margin. Jellyfin adds a second one. */
+#itemDetailPage .detailSection :is(.sectionTitleContainer, .sectionTitle, .itemsContainer, .emby-scroller):is(.padded-left, .padded-right) { padding-inline: 0 !important; }
+#itemDetailPage .trackSelections { display: flex; flex-wrap: wrap; align-items: center; gap: .8em 2em; max-width: none; margin: var(--jp-gap-m) 0 0; }
+#itemDetailPage .trackSelections.hide { display: none; }
+#itemDetailPage .trackSelections .selectContainer { display: flex; align-items: center; width: auto; margin: 0; }
+#itemDetailPage .trackSelections .selectContainer.hide { display: none; }
+#itemDetailPage .trackSelections .selectLabel { flex: none; width: auto; min-width: 0; margin: 0 .6em 0 0; color: var(--jp-muted); font-weight: 500; }
+#itemDetailPage .trackSelections .detailTrackSelect { width: auto; max-width: 24em; color: var(--jp-soft); font-size: 1em; }
+#itemDetailPage .trackSelections .detailTrackSelect:disabled { padding: 0; opacity: 1; }
+#itemDetailPage .trackSelections .detailTrackSelect:not(:disabled) { padding: .4em 2.2em .4em .8em; }
+[dir=rtl] #itemDetailPage .trackSelections .detailTrackSelect:not(:disabled) { padding: .4em .8em .4em 2.2em; }
+
+#itemDetailPage .detailButton {
+    width: 3.1em;
+    height: 3.1em;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .14);
+    color: var(--jp-text);
+    transition: background-color .15s ease, scale .2s var(--jp-ease);
+}
+#itemDetailPage .detailButton:hover { background: rgba(255, 255, 255, .28); }
+#itemDetailPage .mainDetailButtons { flex-wrap: wrap; gap: .75em; margin-block: 26px var(--jp-gap-m); }
+#itemDetailPage .playstatebutton-icon-played { color: var(--jp-accent); }
+
+#itemDetailPage .btnPlay,
+#itemDetailPage .btnPlay:hover {
+    flex-direction: row;
+    width: auto;
+    min-width: 9.5em;
+    padding: 0 1.7em 0 1.2em !important;
+    border-radius: var(--jp-radius);
+    background: var(--jp-text);
+    color: #0a0f16;
+}
+#itemDetailPage .btnPlay:hover { background: #fff; }
+/* The label is the button's own title, so it follows the display language. */
+#itemDetailPage .btnPlay::after { content: attr(title); margin-inline-start: .35em; font-size: 1.05em; font-weight: 700; }
+
+/* Equal area for every title logo. jellyprime.js measures its shape (jp-ratio, and
+   jp-root, the square root of that) and crops empty space around it. */
+.jp-logo,
+.layout-desktop #itemDetailPage .detailLogo {
+    --jp-w: min(var(--jp-logo-w), var(--jp-logo-h) * var(--jp-ratio, 3), var(--jp-logo) * var(--jp-root, 1.732));
+    width: var(--jp-w);
+    height: calc(var(--jp-w) / var(--jp-ratio, 3));
+    background-repeat: no-repeat;
+}
+
+@media (min-width: 62.5em) {
+    /* jellyprime.js sets jp-no-art when a title has no artwork, and jp-wait for the
+       moment before it knows. Never key this off the image itself: the layout
+       would jump once it finished loading. */
+    .layout-desktop #itemDetailPage { --jp-art: min(42vh, 480px); }
+    .layout-desktop.jp-no-art #itemDetailPage { --jp-art: 3em; }
+    .layout-desktop #itemDetailPage :is(.detailPageWrapperContainer, .detailLogo) { transition: opacity .2s ease; }
+    .layout-desktop.jp-wait #itemDetailPage :is(.detailPageWrapperContainer, .detailLogo),
+    .layout-desktop #itemDetailPage:not(:has(.nameContainer .itemName)) :is(.detailPageWrapperContainer, .detailLogo) { opacity: 0; transition: none; }
+    .layout-desktop #itemDetailPage .itemBackdrop { display: none; }
+
+    /* On desktop the artwork is Jellyfin's page backdrop. Show it at full
+       strength, let it scroll away, and use the layer above it as the scrim. */
+    .layout-desktop:has(#itemDetailPage:not(.hide)) .backdropContainer,
+    .layout-desktop:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+        position: absolute;
+        inset: 0 0 auto 0;
+        width: 100%;
+        height: min(94vh, 1200px);
+    }
+    .layout-desktop:has(#itemDetailPage:not(.hide)) .backdropImage { background-position: 50% 15%; }
+    .layout-desktop:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+        opacity: 1;
+        height: calc(min(94vh, 1200px) + 2px);  /* covers the artwork's last, partly drawn pixel row */
+        background:
+            linear-gradient(to top, var(--jp-bg) 1%, rgba(var(--jp-bg-rgb), .6) 34%, transparent 66%),
+            linear-gradient(to right, rgba(var(--jp-bg-rgb), .92), rgba(var(--jp-bg-rgb), .5) 38%, transparent 70%);
+    }
+
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer {
+        position: relative;
+        margin-top: 0;
+        padding-top: var(--jp-art);
+        background: none !important;
+    }
+
+    .layout-desktop #itemDetailPage .detailLogo {
+        z-index: 1;
+        inset: calc(var(--jp-art) - var(--jp-w) / var(--jp-ratio, 3) - 1.5rem) auto auto;
+        inset-inline-start: var(--jp-gutter);
+    }
+    .layout-desktop #itemDetailPage .detailLogo:not(.hide) { display: block; }
+    /* Hidden until jellyprime.js has measured it, so it never changes size on screen. */
+    .jp-js.layout-desktop #itemDetailPage .detailLogo:not(.jp-fit) { visibility: hidden; }
+    .layout-desktop:not(.jp-no-art) #itemDetailPage .detailLogo:not(.hide) ~ .detailPageWrapperContainer h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    /* The poster repeats the artwork behind it. */
+    .layout-desktop:not(.jp-no-art) #itemDetailPage .detailImageContainer { display: none; }
+
+    /* No artwork: poster on the left, everything about the title beside it, and
+       rows below at full width. The poster, blurred, stands in for the artwork. */
+    .layout-desktop.jp-no-art #itemDetailPage .detailLogo { display: none; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailPageWrapperContainer { isolation: isolate; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailPageWrapperContainer::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: calc(-1 * var(--jp-header)) 0 auto;
+        height: 620px;
+        background: var(--jp-cover, none) 50% 30% / cover;
+        filter: blur(70px) saturate(1.15);
+        opacity: .38;
+        -webkit-mask-image: linear-gradient(#000, transparent);
+        mask-image: linear-gradient(#000, transparent);
+    }
+    .layout-desktop.jp-no-art #itemDetailPage .detailPagePrimaryContainer {
+        display: grid;
+        grid-template-columns: clamp(200px, 17vw, 300px) minmax(0, 1fr);
+        grid-template-rows: repeat(19, auto) 1fr;
+        column-gap: 48px;
+        padding-inline: var(--jp-gutter);
+    }
+    .layout-desktop.jp-no-art #itemDetailPage :is(.detailPagePrimaryContent, .detailSection) { display: contents; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer { grid-area: 1 / 1 / span 20 / 2; align-self: start; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailImageContainer .card { position: static; float: none; width: 100%; margin: 0; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailImageContainer .cardBox { margin: 0 !important; }
+    .layout-desktop.jp-no-art #itemDetailPage :is(.detailRibbon, .detailSection > *, .detailSectionContent > *) { grid-column: 2; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailRibbon { padding-inline: 0 !important; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailSection > :is(.verticalSection, .collectionItems, .programGuideSection) { grid-column: 1 / -1; grid-row: 24; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailSection > .nextUpSection { grid-row: 21; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailSection > #listChildrenCollapsible { grid-row: 22; }
+    .layout-desktop.jp-no-art #itemDetailPage .detailSection > .collectionItems { grid-row: 23; }
+
+    .layout-desktop #itemDetailPage .detailRibbon {
+        display: block;
+        height: auto;
+        margin-top: 0;
+        padding-inline: var(--jp-gutter) !important;
+    }
+    .layout-desktop #itemDetailPage h1 { margin: 0 0 .15em; font-size: 3em; font-weight: 800; letter-spacing: -.03em; }
+    .layout-desktop #itemDetailPage h3.itemName { max-width: 26em; margin: 0 0 .4em; font-size: 1.5em; }
+    .layout-desktop #itemDetailPage .nameContainer:has(h1.parentName) h1.parentName { font-size: 1.35em; letter-spacing: -.01em; }
+    .layout-desktop #itemDetailPage .nameContainer:has(h1.parentName) h3.itemName { font-size: 2.3em; }
+    .layout-desktop #itemDetailPage .detailPagePrimaryContent { padding-inline: var(--jp-gutter) !important; padding-top: .5em; }
+    .layout-desktop #itemDetailPage .detailPageSecondaryContainer { padding-top: calc(var(--jp-gap-l) - 1em); }
+}
+
+.layout-tv #itemDetailPage h1.itemName { font-weight: 800; }
+.layout-tv #itemDetailPage .nameContainer:has(h1.parentName) h1.parentName { font-size: 1.2em; }
+.layout-tv #itemDetailPage .nameContainer:has(h1.parentName) h3.itemName { font-size: 1.9em; }
+.layout-tv #itemDetailPage .mainDetailButtons { gap: 1.3em; }
+
+/* Phones and narrow windows */
+.layout-mobile #itemDetailPage .itemBackdrop { height: 46vh; margin-top: calc(-1 * var(--jp-header)) !important; background-position: 50% 20%; }
+.layout-mobile #itemDetailPage .itemBackdrop::after { background: linear-gradient(to top, var(--jp-bg), transparent 60%); }
+.layout-mobile #itemDetailPage .detailImageContainer { display: none; }
+.layout-mobile #itemDetailPage .detailRibbon { margin-top: -3.5em; padding-inline: var(--jp-gutter) !important; }
+.layout-mobile #itemDetailPage .detailPagePrimaryContent { padding-inline: var(--jp-gutter) !important; }
+.layout-mobile #itemDetailPage .infoWrapper,
+.layout-mobile #itemDetailPage .mainDetailButtons { padding-inline: 0 !important; }
+.layout-mobile #itemDetailPage :is(.itemName, .parentName, .itemMiscInfo, .nameContainer) { justify-content: flex-start; text-align: start; }
+.layout-mobile #itemDetailPage h1 { font-size: 1.9em; font-weight: 800; letter-spacing: -.02em; }
+.layout-mobile #itemDetailPage .nameContainer:has(h1.parentName) h1.parentName { font-size: 1.1em; }
+.layout-mobile #itemDetailPage .nameContainer:has(h1.parentName) h3.itemName { font-size: 1.7em; }
+.layout-mobile #itemDetailPage .mainDetailButtons { justify-content: flex-start; margin-bottom: 6px; }
+.layout-mobile #itemDetailPage .detailPageSecondaryContainer { padding-top: 36px; }
+.layout-mobile #itemDetailPage .btnPlay { flex: 1 0 100%; }
+
+/* Rows above already end with their own gap. */
+#itemDetailPage .detailPageWrapperContainer:has(.detailSection > :is(#listChildrenCollapsible, .collectionItems, .nextUpSection):not(.hide)) .detailPageSecondaryContainer { padding-top: 0 !important; }
+
+/* Login ----------------------------------------------------------------- */
+
+body:has(#loginPage:not(.hide)) .backgroundContainer {
+    opacity: 1;
+    background: radial-gradient(90% 70% at 50% 0, #14304f 0, rgba(20, 48, 79, 0) 70%), var(--jp-bg);
+}
+#loginPage h1 { font-size: 1.9em; font-weight: 800; }
+#loginPage .manualLoginForm, #loginPage .readOnlyContent { width: min(26em, 100%); max-width: none; }
+#loginPage .manualLoginForm > .padded-left { padding-inline: 0; justify-content: flex-start; }
+#loginPage .raised.cancel { background: transparent; box-shadow: inset 0 0 0 1px var(--jp-line); color: var(--jp-text); }
+#loginPage :is(.manualLoginForm, .readOnlyContent) .raised { margin-block: 0 12px; }
+#loginPage .raised.cancel:hover { background: rgba(255, 255, 255, .08); }
+#loginPage #divUsers .cardScalable { border-radius: 50%; }
+#loginPage #divUsers :is(.cardPadder, .cardContent, .cardImageContainer, .cardOverlayContainer) { border-radius: 50%; }
+#loginPage #divUsers .cardText { text-align: center !important; }
+
+/* Controls Jellyfin paints in its own blue ------------------------------- */
+
+.checkboxIcon-checked { color: #03111f !important; }
+.mdl-spinner__layer { border-color: var(--jp-accent) !important; }
+.mdl-slider { color: var(--jp-accent); }
+.sliderMarker.watched,
+.iconOsdProgressInner,
+.playbackProgress > div,
+.lyricsFeaturePillow,
+.subtitleFeaturePillow { background-color: var(--jp-accent); }
+progress:not(.recordingProgressBar)::-webkit-progress-value { background-color: var(--jp-accent); }
+progress:not(.recordingProgressBar)::-moz-progress-bar { background-color: var(--jp-accent); }
+progress:not(.recordingProgressBar)[aria-valuenow]::before { background-color: var(--jp-accent); }
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb { background: var(--jp-accent); }
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track { background: rgb(var(--jp-accent-ch) / .5); }
+.mdl-switch__input:checked:focus + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__focus-helper {
+    background-color: rgb(var(--jp-accent-ch) / .26);
+    box-shadow: 0 0 0 1.39em rgb(var(--jp-accent-ch) / .26);
+}
+.mdl-radio__focus-circle { background: var(--jp-accent); }
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles :is(.mdl-radio__inner-circle, .mdl-radio__outer-circle) { color: var(--jp-accent); }
+
+.listItemIcon:not(.listItemIcon-transparent) { background-color: var(--jp-raised); color: var(--jp-text); }
+.listItemImageButton:hover { background: rgb(var(--jp-accent-ch) / .2); color: var(--jp-accent); }
+.button-accent-flat,
+#dialogToc .toc li a:is(:hover, :active) { color: var(--jp-accent) !important; }
+div[data-role="controlgroup"] a.ui-btn-active,
+.jstree-default .jstree-wholerow-clicked { background: var(--jp-accent) !important; color: #03111f !important; }
+.syncPlayIconCircle { filter: hue-rotate(200deg) saturate(.6); }
+
+/* Player ---------------------------------------------------------------- */
+
+.videoOsdBottom { background: linear-gradient(to top, rgba(0, 0, 0, .9), transparent) !important; }
+.mdl-slider-background-lower { background-color: var(--jp-accent) !important; }
+.mdl-slider::-webkit-slider-thumb { background: #fff !important; }
+.mdl-slider::-moz-range-thumb { background: #fff !important; }
+.osdTitle { font-weight: 700; }
+.nowPlayingBarTop, .nowPlayingBar { background-color: var(--jp-surface); }
+.upNextContainer { border-radius: 12px; background: var(--jp-raised); }
+
+/* Home hero (built by jellyprime.js) --------------------------------------- */
+
+html.jp-hero-on header.MuiAppBar-root + div[aria-hidden="true"] { height: 0 !important; }
+
+.jp-hero {
+    position: relative;
+    height: min(80vh, 860px);
+    min-height: 460px;
+    margin-bottom: -4.5em;
+    overflow: hidden;
+    color: var(--jp-text);
+    isolation: isolate;
+}
+.jp-hero ~ .sections { position: relative; z-index: 1; }
+
+.jp-art { position: absolute; inset: 0; z-index: -1; }
+.jp-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    opacity: 0;
+    transition: opacity .9s ease;
+}
+.jp-art img.on { opacity: 1; }
+.jp-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--jp-bg) 4%, rgba(var(--jp-bg-rgb), .5) 30%, transparent 58%),
+        linear-gradient(to right, rgba(var(--jp-bg-rgb), .9), rgba(var(--jp-bg-rgb), .45) 36%, transparent 66%);
+}
+[dir=rtl] .jp-art::after { transform: scaleX(-1); }
+
+.jp-body {
+    position: absolute;
+    inset-inline: var(--jp-gutter);
+    bottom: 8em;
+    max-width: 34em;
+    transition: opacity .35s ease;
+}
+.jp-body.swap { opacity: 0; }
+.jp-logo { opacity: 0; transition: opacity .4s ease; }
+.jp-logo.jp-fit { opacity: 1; }
+.jp-title { margin: 0; font-size: 3.4em; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+.jp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4em 1em; margin: 1.6em 0 .9em; color: var(--jp-soft); font-weight: 500; }
+.jp-meta .badge { padding: .12em .5em; border-radius: 4px; background: rgba(255, 255, 255, .18); font-size: .88em; }
+.jp-text {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--jp-text);
+    font-size: 1.1em;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+.jp-actions { display: flex !important; flex-wrap: nowrap; align-items: center; gap: .75em; margin-top: 1.9em; }
+.jp-actions > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 3.2em;
+    margin: 0;
+    border: 0;
+    font: 700 1em var(--jp-font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, scale .2s var(--jp-ease);
+}
+.jp-play { gap: .4em; padding: 0 1.7em 0 1.2em; border-radius: var(--jp-radius); background: var(--jp-text); color: #0a0f16; white-space: nowrap; }
+.jp-play:hover { background: #fff; }
+.jp-icon { width: 3.2em; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: var(--jp-text); }
+.jp-icon:hover { background: rgba(255, 255, 255, .3); }
+.jp-icon[aria-pressed="true"] { color: var(--jp-accent); }
+.jp-actions .material-icons { font-size: 1.6em; }
+
+.jp-dots { position: absolute; inset-inline-end: var(--jp-gutter); bottom: 8.6em; display: flex; }
+.jp-dots button { padding: 10px 4px; border: 0; background: none; cursor: pointer; }
+.jp-dots button::before { content: ""; display: block; width: 18px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .35); transition: width .3s var(--jp-ease), background-color .3s ease; }
+.jp-dots button[aria-current="true"]::before { width: 34px; background: var(--jp-text); }
+
+/* Short windows: keep the banner's logo clear of the top bar. */
+@media (max-height: 46em) and (min-width: 50.01em) {
+    :root { --jp-logo-h: 22vh; }
+    .jp-text { -webkit-line-clamp: 2; }
+}
+
+@media (max-width: 50em) {
+    .jp-hero { height: 74vh; height: 74svh; margin-bottom: -1em; }
+    .jp-art::after { background: linear-gradient(to top, var(--jp-bg) 6%, rgba(var(--jp-bg-rgb), .75) 34%, transparent 70%); }
+    .jp-body { bottom: 4.2em; }
+    .jp-title { font-size: 2.3em; }
+    :root { --jp-logo: 12rem; --jp-logo-w: min(28rem, 82vw); --jp-logo-h: 11rem; }
+    .jp-text { -webkit-line-clamp: 2; }
+    .jp-play { flex: 1; }
+    .jp-dots { inset-inline: 0; bottom: 1.6em; justify-content: center; }
+}
+
+/* Pressed --------------------------------------------------------------- */
+
+/* Every button sinks a little under the pointer and springs back. "scale" adds
+   to any transform a button already has. Rows and links only change shade. */
+:where(.emby-button:not(.listItem, .button-link), .paper-icon-button-light, .MuiButton-root, .MuiIconButton-root, .MuiToggleButton-root) {
+    transition: background-color .15s ease, color .15s ease, scale .2s var(--jp-ease);
+}
+:is(.emby-button:not(.listItem, .button-link), .paper-icon-button-light, .jp-play, .jp-icon, .searchSuggestionsList .button-link,
+    .MuiButton-root, .MuiIconButton-root, .MuiToggleButton-root):active:not(:disabled) {
+    scale: .94;
+    transition-duration: .06s;
+}
+
+/* White buttons dim. */
+:is(.jp-play, .button-submit, #itemDetailPage .btnPlay, .cardOverlayContainer > .cardOverlayFab-primary, .layout-desktop .listItemImageButton):active:not(:disabled) {
+    background: #c9d1dc !important;
+    color: #0a0f16 !important;
+}
+/* Dark and see-through ones light up. */
+:is(.jp-icon, #itemDetailPage .detailButton:not(.btnPlay), .raised:not(.button-submit), .fab:not(.button-submit), .searchSuggestionsList .button-link):active:not(:disabled) {
+    background: rgba(255, 255, 255, .4) !important;
+}
+:is(.paper-icon-button-light:not(.detailButton, .cardOverlayFab-primary, .listItemImageButton), .emby-tab-button, header .MuiButton-root, header .MuiIconButton-root):active:not(:disabled) {
+    background: rgba(255, 255, 255, .22) !important;
+}
+.paper-icon-button-light:active { border-radius: 50%; }
+:is(header .MuiButton-root.MuiButton-containedPrimary, .MuiToggleButton-root):active:not(:disabled) { background: rgba(255, 255, 255, .34) !important; }
+.jp-dots button:active::before { background: var(--jp-text); transition-duration: .06s; }
+.listItem-button:active { background: rgba(255, 255, 255, .16) !important; }
+.button-link:active { opacity: .7; }
+
+@media (prefers-reduced-motion: reduce) {
+    :is(button, a):active { scale: none !important; }
+    .jp-hero *, .cardScalable, .cardBox { transition: none !important; }
+    .card-hoverable:hover .cardScalable { transform: none !important; }
+}
